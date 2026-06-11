@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "name": "FOSIMPE",
+    "slug": "fosimpe",
+    "type": "prototype",
+    "description": "Prototype scaffold for FOSIMPE. Specifications pending.",
+    "status": "draft"
+  },
+  "prototype": {
+    "root": "projects/fosimpe/prototype/",
+    "entry": "",
+    "createdBy": "Prototype Builder Agent",
+    "lastUpdated": "2026-06-09",
+    "notes": [
+      "Initial folder structure created before receiving specifications."
+    ]
+  },
+  "pages": [],
+  "sections": [],
+  "components": [],
+  "editableContent": [],
+  "fixedContent": [],
+  "forms": [],
+  "interactions": [],
+  "assets": [],
+  "externalDependencies": [],
+  "designTokens": {},
+  "breakpoints": [],
+  "visualStates": [],
+  "wordpressRecommendations": [],
+  "risks": [
+    {
+      "id": "specifications-pending",
+      "severity": "blocking",
+      "description": "Project specifications have not been provided yet.",
+      "affectedItems": [],
+      "recommendedAction": "Receive and analyze client specifications before generating prototype files."
+    }
+  ],
+  "pendingDecisions": [
+    {
+      "id": "define-prototype-scope",
+      "question": "What pages, flows, users and business goals must the FOSIMPE prototype cover?",
+      "options": [],
+      "blocking": true,
+      "owner": "client"
+    },
+    {
+      "id": "define-deployment-method",
+      "question": "Will the prototype be published by pushing to mmatesanz/fosimpeERP.git or through an agent action?",
+      "options": ["git-push", "agent-action"],
+      "blocking": false,
+      "owner": "orchestrator"
+    }
+  ],
+  "conversionReadiness": {
+    "readyForWordPress": false,
+    "blockingIssues": ["specifications-pending", "define-prototype-scope"],
+    "warnings": ["Deployment target recorded but not configured in this workspace."],
+    "recommendedNextStep": "Provide FOSIMPE specifications and define the first prototype scope."
+  },
+  "iteration": {
+    "version": "0.0.1",
+    "validatedByClient": false,
+    "feedbackSummary": "Initial scaffold only.",
+    "nextIterationNotes": [
+      "Analyze specifications.",
+      "Create first index.html, CSS and JS only after brief is available.",
+      "Prepare publication workflow for the target GitHub repository."
+    ]
+  }
+}

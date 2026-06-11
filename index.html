@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOSIMPE FleetOps — Panel de control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ══════════════════ LOGIN ══════════════════ -->
+<div id="view-login" class="view active">
+<div class="login-wrap">
+<div class="login-card">
+  <div class="login-logo">
+    <div class="login-logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 12 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="login-logo-text">
+      <span class="login-logo-name">FOSIMPE</span>
+    </div>
+  </div>
+  <h1 class="login-claim">Control integral de la flota de Fosimpe</h1>
+  <p class="login-sub">Vehículos, remolques, conductores, documentación, mantenimiento y costes en una sola plataforma. Sin Excel. Sin dispersión.</p>
+  <form class="login-form" onsubmit="return false">
+    <div class="login-field"><label for="l-email">Email</label><input id="l-email" type="email" value="luis@fosimpe.es"></div>
+    <div class="login-field"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" value="demo1234"></div>
+    <label class="login-checkbox"><input type="checkbox" id="l-remember"> Recordar contraseña</label>
+    <button type="button" class="login-btn" id="btn-login">Acceder al panel →</button>
+  </form>
+</div>
+</div>
+</div>
+
+<!-- ══════════════════ APP ══════════════════ -->
+<div id="view-app" class="view">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 12 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="sidebar-logo-wrap">
+      <span class="sidebar-logo-name">FOSIMPE</span>
+    </div>
+  </div>
+  <div class="sidebar-nav-section">
+    <span class="sidebar-section-label">Operaciones</span>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+        <span class="nav-badge">6</span>
+      </button>
+      <button class="nav-item" data-page="vehiculos">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 12 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Vehículos
+      </button>
+      <button class="nav-item" data-page="remolques">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="9" rx="1"/><circle cx="6" cy="18" r="2"/><circle cx="13" cy="18" r="2"/><path d="M16 10h4l2 4H16"/></svg>
+        Remolques
+      </button>
+      <button class="nav-item" data-page="conductores">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Conductores
+      </button>
+      <button class="nav-item" data-page="documentacion">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        Documentación
+        <span class="nav-badge">8</span>
+      </button>
+      <button class="nav-item" data-page="mantenimiento">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Mantenimiento
+      </button>
+      <button class="nav-item" data-page="costes">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        Costes y TCO (Fase 2)
+      </button>
+    </nav>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">LC</div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name">Luis Alberto Cano</span>
+        <span class="sidebar-user-role">Administrador</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN AREA -->
+<div class="app-main">
+<header class="app-header">
+  <span class="header-title" id="header-title">Dashboard</span>
+  <div class="header-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Buscar matrícula, vehículo...">
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" title="Notificaciones">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </button>
+    <div class="user-menu">
+      <div class="header-avatar" id="user-menu-btn" title="Mi cuenta">LC</div>
+      <div class="user-menu-dropdown" id="user-menu-dropdown">
+        <div class="user-menu-info">
+          <div class="user-menu-name">Luis Alberto Cano</div>
+          <div class="user-menu-role">Administrador · Delegación Madrid Norte</div>
+        </div>
+        <div class="user-menu-divider"></div>
+        <button class="user-menu-item" data-menu-action="profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mi perfil
+        </button>
+        <button class="user-menu-item" data-menu-action="settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Ajustes de cuenta
+        </button>
+        <button class="user-menu-item" data-menu-action="help">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Ayuda y soporte
+        </button>
+        <div class="user-menu-divider"></div>
+        <button class="user-menu-item user-menu-item-danger" id="logout-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="app-content">
+
+<!-- ══ DASHBOARD ══ -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Resumen operativo · Actualizado hoy, 09/06/2026</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Exportar</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 12 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div></div>
+      <div class="kpi-value">44</div>
+      <div class="kpi-label">Vehículos activos</div>
+      <div class="kpi-trend trend-flat">← +2 esta semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-navy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="9" rx="1"/><circle cx="6" cy="18" r="2"/><circle cx="13" cy="18" r="2"/><path d="M16 10h4l2 4H16"/></svg></div></div>
+      <div class="kpi-value">31</div>
+      <div class="kpi-label">Remolques</div>
+      <div class="kpi-trend trend-flat">← 3 en taller</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-orange"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div></div>
+      <div class="kpi-value kpi-value-sm" style="color:var(--orange)">8</div>
+      <div class="kpi-label">Docs vencen en 30 d.</div>
+      <div class="kpi-trend trend-up">↑ +2 esta semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div></div>
+      <div class="kpi-value kpi-value-sm" style="color:var(--amber)">5</div>
+      <div class="kpi-label">Mantenimientos pend.</div>
+      <div class="kpi-trend trend-up">↑ 1 vencido hoy</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div></div>
+      <div class="kpi-value kpi-value-sm">0,82</div>
+      <div class="kpi-label">€/km medio flota</div>
+      <div class="kpi-trend trend-down">↓ -0,02 vs mes ant.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top"><div class="kpi-icon kpi-red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>
+      <div class="kpi-value kpi-value-sm" style="color:var(--red)">6</div>
+      <div class="kpi-label">Incidencias abiertas</div>
+      <div class="kpi-trend trend-up">↑ 2 críticas</div>
+    </div>
+  </div>
+
+  <!-- Alerts + Fleet status -->
+  <div class="dash-row">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Alertas críticas</span>
+        <span class="badge b-red b-nodot">5 activas</span>
+      </div>
+      <div class="alert-list">
+        <div class="alert-item al-critical" data-vehicle="6410JPV" data-tab="docs">
+          <div class="alert-ico ico-red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="alert-body"><p class="alert-msg">ITV <strong>6410 JPV</strong> vence en 3 días</p><p class="alert-sub">Scania R450 · Delegación Valencia · Conductor: Javier Ortega</p></div>
+          <span class="badge b-red b-nodot">3 días</span>
+        </div>
+        <div class="alert-item al-critical" data-remolque="R7721HDF" data-tab="docs">
+          <div class="alert-ico ico-red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="alert-body"><p class="alert-msg">Seguro <strong>R-7721-HDF</strong> vencido</p><p class="alert-sub">Remolque cisterna · Sin documentación válida · Requiere renovación inmediata</p></div>
+          <span class="badge b-red b-nodot">Vencido</span>
+        </div>
+        <div class="alert-item al-warning" data-vehicle="7291KRT" data-tab="mant">
+          <div class="alert-ico ico-orange"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="alert-body"><p class="alert-msg">Revisión preventiva <strong>7291 KRT</strong> pendiente</p><p class="alert-sub">Volvo FH 500 · Programada hace 5 días · Sin confirmar taller</p></div>
+          <span class="badge b-orange b-nodot">Pendiente</span>
+        </div>
+        <div class="alert-item al-warning" data-vehicle="9184MBN" data-tab="costes">
+          <div class="alert-ico ico-orange"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+          <div class="alert-body"><p class="alert-msg">Coste/km <strong>9184 MBN</strong> supera media flota</p><p class="alert-sub">Mercedes Actros · 0,94 €/km vs 0,82 €/km media · Requiere análisis</p></div>
+          <span class="badge b-orange b-nodot">+14,6%</span>
+        </div>
+        <div class="alert-item al-warning" data-conductor="JavierOrtega" data-tab="docs">
+          <div class="alert-ico ico-amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div class="alert-body"><p class="alert-msg">CAP de <strong>Javier Ortega</strong> vence en 30 días</p><p class="alert-sub">Conductor · Carné C+E válido · CAP vence el 09/07/2026</p></div>
+          <span class="badge b-amber b-nodot">30 días</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:var(--s4)">
+      <div class="card">
+        <div class="card-header"><span class="card-title-sm">Estado de flota</span></div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">🟢 Activos / En ruta</span><span class="mini-val">34</span></div>
+          <div class="mini-row"><span class="mini-key">🟡 Disponibles</span><span class="mini-val">5</span></div>
+          <div class="mini-row"><span class="mini-key">🔴 En taller</span><span class="mini-val">3</span></div>
+          <div class="mini-row"><span class="mini-key">⚠️ Pendiente ITV</span><span class="mini-val">2</span></div>
+          <div class="mini-row"><span class="mini-key">📄 Doc. pendiente</span><span class="mini-val">4</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title-sm">Próximos vencimientos</span></div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">ITV 6410 JPV</span><span class="badge b-red b-nodot">01/06</span></div>
+          <div class="mini-row"><span class="mini-key">ITV 4832 LMC</span><span class="badge b-orange b-nodot">15/07</span></div>
+          <div class="mini-row"><span class="mini-key">Seguro R-7721</span><span class="badge b-red b-nodot">Vencido</span></div>
+          <div class="mini-row"><span class="mini-key">Tacógrafo 2037 LHZ</span><span class="badge b-green b-nodot">12/09</span></div>
+          <div class="mini-row"><span class="mini-key">CAP J. Ortega</span><span class="badge b-orange b-nodot">09/07</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VEHÍCULOS ══ -->
+<div id="page-vehiculos" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Vehículos</h1>
+      <p class="page-subtitle">44 vehículos registrados · 36 operativos hoy</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar</button>
+      <button class="btn btn-primary" data-action="add-vehicle">+ Añadir vehículo</button>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar matrícula o conductor..."></div>
+    <select class="filter-select"><option>Todos los estados</option><option>Activo</option><option>En ruta</option><option>Disponible</option><option>En taller</option><option>Pendiente ITV</option></select>
+    <select class="filter-select"><option>Todos los tipos</option><option>Tractor</option><option>Rígido</option><option>Furgón</option><option>Carretilla</option></select>
+    <select class="filter-select"><option>Todas las delegaciones</option><option>Madrid Norte</option><option>Madrid Sur</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option></select>
+    <select class="filter-select"><option>Documentación</option><option>Todo OK</option><option>Próxima a vencer</option><option>Vencida</option></select>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>
+        <th class="sort">Matrícula</th><th>Tipo</th><th>Marca / Modelo</th>
+        <th>Conductor</th><th>Remolque</th><th class="sort">Km actuales</th>
+        <th>Estado</th><th class="sort">Próx. ITV</th><th>Próx. mant.</th>
+        <th class="sort">€/km</th><th>Mant. mes</th><th>Mant. año</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+        <tr class="clickable vehicle-row" data-vehicle="4832LMC">
+          <td class="td-mono">4832 LMC</td><td class="td-muted">Tractor</td>
+          <td><strong>DAF XF 480</strong></td><td>Luis Martín</td><td class="td-muted">R-2941-BBR</td>
+          <td>412.450 km</td><td><span class="badge b-green">Activo</span></td>
+          <td>15/07/2026</td><td>12/06/2026</td><td><strong>0,76 €</strong></td>
+          <td>620 €</td><td>5.380 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="7291KRT">
+          <td class="td-mono">7291 KRT</td><td class="td-muted">Tractor</td>
+          <td><strong>Volvo FH 500</strong></td><td>Ana Torres</td><td class="td-muted">R-1830-CCM</td>
+          <td>387.210 km</td><td><span class="badge b-blue">En ruta</span></td>
+          <td>03/11/2026</td><td>28/07/2026</td><td>0,81 €</td>
+          <td>410 €</td><td>4.120 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="9184MBN">
+          <td class="td-mono">9184 MBN</td><td class="td-muted">Tractor</td>
+          <td><strong>Mercedes Actros 1845</strong></td><td>Carlos Benítez</td><td class="td-muted">—</td>
+          <td>521.830 km</td><td><span class="badge b-orange">En taller</span></td>
+          <td>22/09/2026</td><td style="color:var(--orange);font-weight:600">En taller</td><td style="color:var(--red);font-weight:600">0,94 €</td>
+          <td>1.180 €</td><td>9.640 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="6410JPV">
+          <td class="td-mono" style="color:var(--red)">6410 JPV</td><td class="td-muted">Tractor</td>
+          <td><strong>Scania R450</strong></td><td>Javier Ortega</td><td class="td-muted">R-4822-KLT</td>
+          <td>298.760 km</td><td><span class="badge b-red">Pendiente ITV</span></td>
+          <td style="color:var(--red);font-weight:600">01/06/2026</td><td>15/08/2026</td><td>0,79 €</td>
+          <td>362 €</td><td>3.890 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="2037LHZ">
+          <td class="td-mono">2037 LHZ</td><td class="td-muted">Tractor</td>
+          <td><strong>MAN TGX 18.480</strong></td><td>Mohamed El Amrani</td><td class="td-muted">—</td>
+          <td>445.120 km</td><td><span class="badge b-gray">Disponible</span></td>
+          <td>18/12/2026</td><td>30/09/2026</td><td>0,82 €</td>
+          <td>290 €</td><td>2.760 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="3851PQR">
+          <td class="td-mono">3851 PQR</td><td class="td-muted">Tractor</td>
+          <td><strong>Renault T 480</strong></td><td>Raúl García</td><td class="td-muted">R-6641-MPW</td>
+          <td>201.340 km</td><td><span class="badge b-blue">En ruta</span></td>
+          <td>08/03/2027</td><td>20/08/2026</td><td>0,78 €</td>
+          <td>180 €</td><td>1.950 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="1274UVC">
+          <td class="td-mono">1274 UVC</td><td class="td-muted">Tractor</td>
+          <td><strong>Iveco S-Way 480</strong></td><td class="td-muted">Sin asignar</td><td class="td-muted">—</td>
+          <td>332.800 km</td><td><span class="badge b-gray">Disponible</span></td>
+          <td>14/11/2026</td><td>05/07/2026</td><td>0,80 €</td>
+          <td>340 €</td><td>3.410 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="8923GKF">
+          <td class="td-mono" style="color:var(--orange)">8923 GKF</td><td class="td-muted">Rígido</td>
+          <td><strong>Volvo FH 460</strong></td><td class="td-muted">Patricia Sánchez</td><td class="td-muted">—</td>
+          <td>478.200 km</td><td><span class="badge b-orange">En taller</span></td>
+          <td>21/10/2026</td><td style="color:var(--orange);font-weight:600">En taller</td><td style="color:var(--orange)">0,88 €</td>
+          <td>980 €</td><td>8.270 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="CARR001">
+          <td class="td-mono">CT-014</td><td class="td-muted">Carretilla</td>
+          <td><strong>Toyota 8FBE20</strong></td><td class="td-muted">Patricia Sánchez</td><td class="td-muted">—</td>
+          <td>3.420 h</td><td><span class="badge b-green">Activo</span></td>
+          <td>10/09/2026</td><td>20/06/2026</td><td>0,15 €</td>
+          <td>95 €</td><td>780 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="5512NBT">
+          <td class="td-mono">5512 NBT</td><td class="td-muted">Rígido</td>
+          <td><strong>Mercedes Atego 1224</strong></td><td class="td-muted">Sin asignar</td><td class="td-muted">—</td>
+          <td>85.300 km</td><td><span class="badge b-gray">Disponible</span></td>
+          <td>12/01/2027</td><td>18/08/2026</td><td>0,68 €</td>
+          <td>210 €</td><td>2.180 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable vehicle-row" data-vehicle="4456PWX">
+          <td class="td-mono">4456 PWX</td><td class="td-muted">Furgón</td>
+          <td><strong>Renault Master L3H2</strong></td><td class="td-muted">Sin asignar</td><td class="td-muted">—</td>
+          <td>42.150 km</td><td><span class="badge b-gray">Disponible</span></td>
+          <td>25/04/2027</td><td>10/09/2026</td><td>0,42 €</td>
+          <td>120 €</td><td>1.340 €</td>
+          <td class="td-actions"><button class="action-btn" title="Ver detalle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:12px;font-size:var(--xs);color:var(--text-light)">Mostrando 11 de 44 vehículos · Haz clic en una fila para ver el detalle completo</p>
+</div>
+
+<!-- ══ REMOLQUES ══ -->
+<div id="page-remolques" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Remolques</h1>
+      <p class="page-subtitle">31 remolques registrados como activos independientes</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar</button>
+      <button class="btn btn-primary" data-action="add-remolque">+ Añadir remolque</button>
+    </div>
+  </div>
+  <div class="remolque-callout">
+    <div class="remolque-callout-icon">🚚</div>
+    <div>
+      <p class="remolque-callout-title">Remolques gestionados como activos independientes</p>
+      <p class="remolque-callout-text">Cada remolque tiene su propia documentación, ITV, historial de mantenimiento, costes acumulados e historial de enganches. Puede estar asignado a un tractor o disponible de forma independiente.</p>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar matrícula de remolque..."></div>
+    <select class="filter-select"><option>Todos los estados</option><option>Enganchado</option><option>Disponible</option><option>En taller</option><option>Pendiente doc.</option></select>
+    <select class="filter-select"><option>Todos los tipos</option><option>Frigorífico</option><option>Lona</option><option>Plataforma</option><option>Cisterna</option><option>Portacoches</option></select>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>
+        <th>Matrícula</th><th>Tipo</th><th>Estado</th><th>Cabeza tractora</th>
+        <th>Último enganche</th><th>Próx. ITV</th><th>Documentación</th>
+        <th>Coste acum.</th><th>Incidencias</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+        <tr class="clickable remolque-row" data-remolque="R2941BBR">
+          <td class="td-mono">R-2941-BBR</td><td>Frigorífico</td>
+          <td><span class="badge b-green">Enganchado</span></td><td class="td-muted">4832 LMC</td>
+          <td class="td-muted">01/06/2026</td><td>14/08/2026</td>
+          <td><span class="badge b-green">OK</span></td><td><strong>12.430 €</strong></td>
+          <td class="td-muted">0</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable remolque-row" data-remolque="R1830CCM">
+          <td class="td-mono">R-1830-CCM</td><td>Lona</td>
+          <td><span class="badge b-gray">Disponible</span></td><td class="td-muted">—</td>
+          <td class="td-muted">29/05/2026</td><td>05/02/2027</td>
+          <td><span class="badge b-green">OK</span></td><td>8.210 €</td>
+          <td><span class="badge b-orange b-nodot">1</span></td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable remolque-row" data-remolque="R4822KLT">
+          <td class="td-mono">R-4822-KLT</td><td>Plataforma</td>
+          <td><span class="badge b-orange">En taller</span></td><td class="td-muted">6410 JPV</td>
+          <td class="td-muted">15/05/2026</td><td>22/10/2026</td>
+          <td><span class="badge b-green">OK</span></td><td>6.890 €</td>
+          <td><span class="badge b-orange b-nodot">2</span></td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable remolque-row" data-remolque="R7721HDF">
+          <td class="td-mono" style="color:var(--red)">R-7721-HDF</td><td>Cisterna</td>
+          <td><span class="badge b-red">Pend. documentación</span></td><td class="td-muted">—</td>
+          <td class="td-muted">12/04/2026</td><td style="color:var(--orange);font-weight:600">30/06/2026</td>
+          <td><span class="badge b-red">Seguro vencido</span></td><td>15.320 €</td>
+          <td><span class="badge b-red b-nodot">1</span></td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable remolque-row" data-remolque="R3312VBX">
+          <td class="td-mono">R-3312-VBX</td><td>Frigorífico</td>
+          <td><span class="badge b-gray">Disponible</span></td><td class="td-muted">—</td>
+          <td class="td-muted">28/05/2026</td><td>10/03/2027</td>
+          <td><span class="badge b-green">OK</span></td><td>9.640 €</td>
+          <td class="td-muted">0</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable remolque-row" data-remolque="R6641MPW">
+          <td class="td-mono">R-6641-MPW</td><td>Lona</td>
+          <td><span class="badge b-green">Enganchado</span></td><td class="td-muted">3851 PQR</td>
+          <td class="td-muted">04/06/2026</td><td>21/09/2026</td>
+          <td><span class="badge b-green">OK</span></td><td>7.110 €</td>
+          <td class="td-muted">0</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ CONDUCTORES ══ -->
+<div id="page-conductores" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Conductores</h1>
+      <p class="page-subtitle">38 conductores registrados · 32 activos</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar</button>
+      <button class="btn btn-primary" data-action="add-conductor">+ Añadir conductor</button>
+    </div>
+  </div>
+  <div class="stats-pills">
+    <div class="stat-pill"><span class="pill-val" style="color:var(--green)">32</span><span class="pill-label">Activos</span></div>
+    <div class="stat-pill"><span class="pill-val" style="color:var(--orange)">3</span><span class="pill-label">Doc. pendiente</span></div>
+    <div class="stat-pill"><span class="pill-val" style="color:var(--amber)">2</span><span class="pill-label">Permiso próx. vencer</span></div>
+    <div class="stat-pill"><span class="pill-val" style="color:var(--red)">1</span><span class="pill-label">Baja temporal</span></div>
+    <div class="stat-pill"><span class="pill-val" style="color:var(--text-muted)">4</span><span class="pill-label">No disponibles</span></div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar nombre o vehículo asignado..."></div>
+    <select class="filter-select"><option>Todos los estados</option><option>Activo</option><option>No disponible</option><option>Doc. pendiente</option><option>Permiso próx. vencer</option><option>Baja temporal</option></select>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>
+        <th>Nombre</th><th>Teléfono</th><th>Vehículo asignado</th>
+        <th>Carné</th><th>CAP</th><th>ADR</th>
+        <th>Doc. estado</th><th>Incidencias</th><th>Última asignación</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+        <tr class="clickable conductor-row" data-conductor="LuisMartin">
+          <td><strong>Luis Martín</strong></td><td class="td-muted">+34 612 341 234</td>
+          <td class="td-mono" style="font-size:var(--xs)">4832 LMC</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-green b-nodot">30/03/2030</span></td>
+          <td><span class="badge b-green b-nodot">Clase 3</span></td>
+          <td><span class="badge b-green">OK</span></td><td class="td-muted">0</td>
+          <td class="td-muted">01/06/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="AnaTorres">
+          <td><strong>Ana Torres</strong></td><td class="td-muted">+34 698 765 432</td>
+          <td class="td-mono" style="font-size:var(--xs)">7291 KRT</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-green b-nodot">12/11/2028</span></td>
+          <td><span class="badge b-gray b-nodot">No habilitada</span></td>
+          <td><span class="badge b-green">OK</span></td><td class="td-muted">0</td>
+          <td class="td-muted">02/06/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="JavierOrtega">
+          <td><strong>Javier Ortega</strong></td><td class="td-muted">+34 655 123 789</td>
+          <td class="td-mono" style="font-size:var(--xs)">6410 JPV</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-orange b-nodot">Vence 09/07/26</span></td>
+          <td><span class="badge b-blue b-nodot">Clase 2</span></td>
+          <td><span class="badge b-orange">CAP próx. vencer</span></td><td><span class="badge b-orange b-nodot">1</span></td>
+          <td class="td-muted">29/05/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="MohamedElAmrani">
+          <td><strong>Mohamed El Amrani</strong></td><td class="td-muted">+34 677 890 123</td>
+          <td class="td-mono" style="font-size:var(--xs)">2037 LHZ</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-green b-nodot">08/06/2029</span></td>
+          <td><span class="badge b-gray b-nodot">No habilitado</span></td>
+          <td><span class="badge b-green">OK</span></td><td class="td-muted">0</td>
+          <td class="td-muted">03/06/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="CarlosBenitez">
+          <td><strong>Carlos Benítez</strong></td><td class="td-muted">+34 634 456 789</td>
+          <td class="td-muted">— (vehículo en taller)</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-green b-nodot">15/01/2027</span></td>
+          <td><span class="badge b-gray b-nodot">No habilitado</span></td>
+          <td><span class="badge b-green">OK</span></td><td class="td-muted">1</td>
+          <td class="td-muted">24/05/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="RaulGarcia">
+          <td><strong>Raúl García</strong></td><td class="td-muted">+34 621 234 567</td>
+          <td class="td-mono" style="font-size:var(--xs)">3851 PQR</td>
+          <td><span class="badge b-green b-nodot">C+E válido</span></td>
+          <td><span class="badge b-green b-nodot">20/08/2028</span></td>
+          <td><span class="badge b-gray b-nodot">No habilitado</span></td>
+          <td><span class="badge b-green">OK</span></td><td class="td-muted">0</td>
+          <td class="td-muted">04/06/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable conductor-row" data-conductor="PatriciaSanchez">
+          <td><strong>Patricia Sánchez</strong></td><td class="td-muted">+34 643 678 901</td>
+          <td class="td-muted">— (no disponible)</td>
+          <td><span class="badge b-green b-nodot">C válido</span></td>
+          <td><span class="badge b-green b-nodot">05/05/2027</span></td>
+          <td><span class="badge b-gray b-nodot">No habilitada</span></td>
+          <td><span class="badge b-gray">No disponible</span></td><td class="td-muted">0</td>
+          <td class="td-muted">15/04/2026</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ DOCUMENTACIÓN ══ -->
+<div id="page-documentacion" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Documentación</h1>
+      <p class="page-subtitle">Control centralizado de toda la documentación de flota</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar</button>
+      <button class="btn btn-primary" data-doc-action="upload">+ Subir documento</button>
+    </div>
+  </div>
+  <div class="doc-stats-row">
+    <div class="doc-stat"><div class="doc-stat-val" style="color:var(--green)">84</div><div class="doc-stat-label">Vigentes</div></div>
+    <div class="doc-stat"><div class="doc-stat-val" style="color:var(--orange)">8</div><div class="doc-stat-label">Próx. vencer (30d)</div></div>
+    <div class="doc-stat"><div class="doc-stat-val" style="color:var(--red)">3</div><div class="doc-stat-label">Vencidos</div></div>
+    <div class="doc-stat"><div class="doc-stat-val" style="color:var(--amber)">5</div><div class="doc-stat-label">Pend. revisión</div></div>
+    <div class="doc-stat"><div class="doc-stat-val" style="color:var(--text-light)">2</div><div class="doc-stat-label">Sin documento</div></div>
+  </div>
+  <div class="callout callout-blue" style="margin-bottom:var(--s4)">
+    <div class="callout-icon" style="color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div class="callout-body"><p class="callout-title" style="color:var(--blue)">Alertas automáticas activadas</p><p class="callout-text">La plataforma envía alertas automáticas 90, 60, 30, 15 y 7 días antes del vencimiento de cualquier documento. También se generan alertas al subir un documento con OCR si los datos detectados no coinciden con el registro.</p></div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar por entidad o documento..."></div>
+    <select class="filter-select"><option>Todos los tipos</option><option>ITV</option><option>Seguro</option><option>Permiso circulación</option><option>Tarjeta transporte</option><option>Tacógrafo</option><option>CAP</option><option>ADR</option><option>Carné conductor</option></select>
+    <select class="filter-select"><option>Todos los estados</option><option>Vigente</option><option>Próx. vencer</option><option>Vencido</option><option>Pend. revisión</option><option>Sin documento</option></select>
+    <select class="filter-select"><option>Todas las entidades</option><option>Vehículos</option><option>Remolques</option><option>Conductores</option></select>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>
+        <th>Entidad</th><th>Tipo</th><th>Documento</th><th>F. emisión</th>
+        <th>F. vencimiento</th><th>Estado</th><th>Días rest.</th>
+        <th>Responsable</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-mono">6410 JPV</td><td class="td-muted">ITV</td>
+          <td>ITV — Scania R450</td><td class="td-muted">01/06/2024</td>
+          <td style="color:var(--red);font-weight:600">01/06/2026</td>
+          <td><span class="badge b-red">Vencido</span></td>
+          <td style="color:var(--red);font-weight:700">−8 días</td>
+          <td class="td-muted">Javier Ortega</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn doc-btn-primary" data-doc-action="view">Ver</button>
+            <button class="doc-btn" data-doc-action="renew">Renovar</button>
+            <button class="doc-btn" data-doc-action="alert">Alerta</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-mono">R-7721-HDF</td><td class="td-muted">Seguro</td>
+          <td>Seguro todo riesgo — Cisterna</td><td class="td-muted">01/05/2025</td>
+          <td style="color:var(--red);font-weight:600">01/05/2026</td>
+          <td><span class="badge b-red">Vencido</span></td>
+          <td style="color:var(--red);font-weight:700">−39 días</td>
+          <td class="td-muted">Admin</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn doc-btn-primary" data-doc-action="view">Ver</button>
+            <button class="doc-btn" data-doc-action="renew">Renovar</button>
+            <button class="doc-btn" data-doc-action="alert">Alerta</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-mono">4832 LMC</td><td class="td-muted">ITV</td>
+          <td>ITV — DAF XF 480</td><td class="td-muted">15/07/2024</td>
+          <td>15/07/2026</td>
+          <td><span class="badge b-orange">Próx. vencer</span></td>
+          <td style="color:var(--orange);font-weight:600">36 días</td>
+          <td class="td-muted">Luis Martín</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn" data-doc-action="view">Ver</button>
+            <button class="doc-btn" data-doc-action="renew">Renovar</button>
+            <button class="doc-btn" data-doc-action="alert">Alerta</button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Javier Ortega</strong></td><td class="td-muted">CAP</td>
+          <td>Certificado de Aptitud Profesional</td><td class="td-muted">09/07/2021</td>
+          <td>09/07/2026</td>
+          <td><span class="badge b-orange">Próx. vencer</span></td>
+          <td style="color:var(--orange);font-weight:600">30 días</td>
+          <td class="td-muted">Javier Ortega</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn" data-doc-action="view">Ver</button>
+            <button class="doc-btn" data-doc-action="renew">Renovar</button>
+            <button class="doc-btn" data-doc-action="ocr">OCR</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-mono">7291 KRT</td><td class="td-muted">Tacógrafo</td>
+          <td>Tarjeta tacógrafo digital</td><td class="td-muted">03/11/2022</td>
+          <td>03/11/2026</td>
+          <td><span class="badge b-green">Vigente</span></td>
+          <td style="color:var(--green);font-weight:600">147 días</td>
+          <td class="td-muted">Ana Torres</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn" data-doc-action="view">Ver</button>
+            <button class="doc-btn" data-doc-action="alert">Alerta</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-mono">9184 MBN</td><td class="td-muted">Tarjeta transp.</td>
+          <td>Tarjeta de transporte — MDE</td><td class="td-muted">01/01/2023</td>
+          <td>01/01/2028</td>
+          <td><span class="badge b-green">Vigente</span></td>
+          <td style="color:var(--green)">571 días</td>
+          <td class="td-muted">Admin</td>
+          <td class="td-actions doc-actions-cell">
+            <button class="doc-btn" data-doc-action="view">Ver</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ MANTENIMIENTO ══ -->
+<div id="page-mantenimiento" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Mantenimiento</h1>
+      <p class="page-subtitle">Gestión de órdenes de trabajo y mantenimiento preventivo</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar</button>
+      <button class="btn btn-primary" data-action="new-ot">+ Nueva OT</button>
+    </div>
+  </div>
+  <div class="maint-stats">
+    <div class="maint-stat"><div class="maint-stat-val" style="color:var(--red)">5</div><div class="maint-stat-label">Vencidos</div></div>
+    <div class="maint-stat"><div class="maint-stat-val" style="color:var(--orange)">12</div><div class="maint-stat-label">Próx. 30 días</div></div>
+    <div class="maint-stat"><div class="maint-stat-val" style="color:var(--blue)">3</div><div class="maint-stat-label">En taller</div></div>
+    <div class="maint-stat"><div class="maint-stat-val" style="color:var(--amber)">27 h</div><div class="maint-stat-label">Parada este mes</div></div>
+    <div class="maint-stat"><div class="maint-stat-val" style="color:var(--navy)">4.850 €</div><div class="maint-stat-label">Coste mant. mes</div></div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-light)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar OT, activo o taller..."></div>
+    <select class="filter-select"><option>Todos los estados</option><option>Nueva</option><option>Programada</option><option>En taller</option><option>Pend. aprobación</option><option>Completada</option><option>Cancelada</option></select>
+    <select class="filter-select"><option>Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+    <select class="filter-select"><option>Todos los talleres</option><option>Talleres Norte Diesel</option><option>Serv. Oficial DAF Madrid</option><option>Taller Logisur</option><option>Taller interno Valencia</option></select>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>
+        <th>Fecha</th><th>Matrícula</th><th>Técnico</th><th>Tipo</th><th>Prioridad</th>
+        <th>Taller</th><th>Estado</th>
+        <th>Coste est.</th><th>Coste final</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+        <tr class="clickable" data-ot="OT-2026-0041">
+          <td>02/06/2026</td><td class="td-mono" style="font-size:var(--xs)">9184 MBN</td>
+          <td class="td-muted">Roberto Díaz</td>
+          <td>Reparación frenos</td><td class="priority-alta">Alta</td>
+          <td class="td-muted">Taller Logisur</td>
+          <td><span class="badge b-orange">En taller</span></td>
+          <td>1.200 €</td><td class="td-muted">Pendiente</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0040">
+          <td>12/06/2026</td><td class="td-mono" style="font-size:var(--xs)">4832 LMC</td>
+          <td class="td-muted">Serv. Oficial DAF Madrid</td>
+          <td>Revisión 150.000 km</td><td class="priority-media">Media</td>
+          <td class="td-muted">Serv. Oficial DAF Madrid</td>
+          <td><span class="badge b-blue">Programada</span></td>
+          <td>850 €</td><td class="td-muted">—</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0038">
+          <td>30/05/2026</td><td class="td-mono" style="font-size:var(--xs)">R-4822-KLT</td>
+          <td class="td-muted">Antonio Romero</td>
+          <td>Reparación estructura</td><td class="priority-alta">Alta</td>
+          <td class="td-muted">Taller interno Valencia</td>
+          <td><span class="badge b-orange">En taller</span></td>
+          <td>2.300 €</td><td class="td-muted">Pendiente</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0035">
+          <td>28/07/2026</td><td class="td-mono" style="font-size:var(--xs)">7291 KRT</td>
+          <td class="td-muted">Pendiente asignación</td>
+          <td>Cambio neumáticos (4u)</td><td class="priority-media">Media</td>
+          <td class="td-muted">Talleres Norte Diesel</td>
+          <td><span class="badge b-gray">Nueva</span></td>
+          <td>1.600 €</td><td class="td-muted">—</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0031">
+          <td>30/09/2026</td><td class="td-mono" style="font-size:var(--xs)">2037 LHZ</td>
+          <td class="td-muted">Pendiente asignación</td>
+          <td>Revisión preventiva 50.000 km</td><td class="priority-baja">Baja</td>
+          <td class="td-muted">Serv. Oficial DAF Madrid</td>
+          <td><span class="badge b-gray">Nueva</span></td>
+          <td>420 €</td><td class="td-muted">—</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0028">
+          <td>25/05/2026</td><td class="td-mono" style="font-size:var(--xs)">6410 JPV</td>
+          <td class="td-muted">Antonio Romero</td>
+          <td>Cambio aceite + filtros</td><td class="priority-media">Media</td>
+          <td class="td-muted">Taller interno Valencia</td>
+          <td><span class="badge b-green">Completada</span></td>
+          <td>380 €</td><td><strong>362 €</strong></td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+        <tr class="clickable" data-ot="OT-2026-0045">
+          <td>20/06/2026</td><td class="td-mono" style="font-size:var(--xs)">CT-014</td>
+          <td class="td-muted">Antonio Romero</td>
+          <td>Revisión batería + horquillas</td><td class="priority-media">Media</td>
+          <td class="td-muted">Taller interno Valencia</td>
+          <td><span class="badge b-blue">Programada</span></td>
+          <td>180 €</td><td class="td-muted">—</td>
+          <td class="td-actions"><button class="action-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ COSTES ══ -->
+<div id="page-costes" class="page">
+  <div class="page-header">
+    <div class="page-heading">
+      <h1 class="page-title">Costes y TCO</h1>
+      <p class="page-subtitle">Coste total de operación · Junio 2026</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn btn-secondary" data-action="export">Exportar informe</button>
+    </div>
+  </div>
+  <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <div class="kpi-card"><div class="kpi-icon kpi-navy" style="margin-bottom:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div><div class="kpi-value kpi-value-sm">68.420 €</div><div class="kpi-label">Coste total mes</div></div>
+    <div class="kpi-card"><div class="kpi-value kpi-value-sm" style="color:var(--green)">0,82 €</div><div class="kpi-label">Coste medio / km</div></div>
+    <div class="kpi-card"><div class="kpi-value kpi-value-sm">28.740 €</div><div class="kpi-label">Combustible</div><div class="kpi-trend trend-flat">42% del total</div></div>
+    <div class="kpi-card"><div class="kpi-value kpi-value-sm" style="color:var(--orange)">4.850 €</div><div class="kpi-label">Mantenimiento</div><div class="kpi-trend trend-up">↑ +8% vs mayo</div></div>
+    <div class="kpi-card"><div class="kpi-value kpi-value-sm">3.210 €</div><div class="kpi-label">Neumáticos</div></div>
+    <div class="kpi-card"><div class="kpi-value kpi-value-sm" style="color:var(--red)">0,94 €</div><div class="kpi-label">€/km más caro</div><div class="kpi-trend trend-up">9184 MBN</div></div>
+  </div>
+  <div class="costs-charts">
+    <div class="card">
+      <div class="card-header"><span class="card-title-sm">Evolución coste/km — últimos 6 meses</span></div>
+      <div class="chart-bars-wrap">
+        <div class="chart-col"><span class="chart-col-val">0,78</span><div class="chart-bar" style="height:93%"></div><span class="chart-col-label">Ene</span></div>
+        <div class="chart-col"><span class="chart-col-val">0,81</span><div class="chart-bar" style="height:96%;opacity:.75"></div><span class="chart-col-label">Feb</span></div>
+        <div class="chart-col"><span class="chart-col-val">0,79</span><div class="chart-bar" style="height:94%"></div><span class="chart-col-label">Mar</span></div>
+        <div class="chart-col"><span class="chart-col-val">0,83</span><div class="chart-bar" style="height:99%;background:var(--orange)"></div><span class="chart-col-label">Abr</span></div>
+        <div class="chart-col"><span class="chart-col-val">0,84</span><div class="chart-bar" style="height:100%;background:var(--orange)"></div><span class="chart-col-label">May</span></div>
+        <div class="chart-col"><span class="chart-col-val" style="color:var(--green)">0,82</span><div class="chart-bar" style="height:98%;background:var(--green)"></div><span class="chart-col-label">Jun</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title-sm">Distribución de costes</span></div>
+      <div style="display:flex;align-items:flex-start;gap:var(--s5);margin-top:var(--s3)">
+        <div class="donut-css"></div>
+        <div class="donut-legend" style="flex:1">
+          <div class="donut-row"><div class="donut-dot" style="background:var(--blue)"></div><span class="donut-name">Combustible</span><span class="donut-pct">42%</span></div>
+          <div class="donut-row"><div class="donut-dot" style="background:var(--orange)"></div><span class="donut-name">Mantenimiento</span><span class="donut-pct">24%</span></div>
+          <div class="donut-row"><div class="donut-dot" style="background:var(--navy)"></div><span class="donut-name">Leasing/amort.</span><span class="donut-pct">14%</span></div>
+          <div class="donut-row"><div class="donut-dot" style="background:var(--green)"></div><span class="donut-name">Peajes</span><span class="donut-pct">9%</span></div>
+          <div class="donut-row"><div class="donut-dot" style="background:var(--amber)"></div><span class="donut-name">Neumáticos</span><span class="donut-pct">7%</span></div>
+          <div class="donut-row"><div class="donut-dot" style="background:var(--red)"></div><span class="donut-name">Seguros</span><span class="donut-pct">4%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="costs-callout">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <p>La plataforma permite identificar qué vehículo o remolque está <span>aumentando el coste operativo</span> antes de que impacte en la rentabilidad. El ranking de costes por activo se actualiza en tiempo real con cada gasto registrado.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Fecha</th><th>Activo</th><th>Tipo coste</th><th>Proveedor</th><th>Importe</th><th>Km act.</th><th>€/km</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td class="td-muted">05/06/2026</td><td class="td-mono" style="font-size:var(--xs)">4832 LMC</td><td>Combustible</td><td class="td-muted">Repsol Tarjeta</td><td><strong>312 €</strong></td><td class="td-muted">412.450</td><td>0,76 €</td><td><span class="badge b-green b-nodot">Pagado</span></td></tr>
+        <tr><td class="td-muted">04/06/2026</td><td class="td-mono" style="font-size:var(--xs)">9184 MBN</td><td>Reparación</td><td class="td-muted">Taller Logisur</td><td style="color:var(--orange)"><strong>1.200 €</strong></td><td class="td-muted">521.830</td><td style="color:var(--red)">0,94 €</td><td><span class="badge b-orange b-nodot">Pendiente</span></td></tr>
+        <tr><td class="td-muted">03/06/2026</td><td class="td-mono" style="font-size:var(--xs)">7291 KRT</td><td>Combustible</td><td class="td-muted">Cepsa Flotas</td><td><strong>284 €</strong></td><td class="td-muted">387.210</td><td>0,81 €</td><td><span class="badge b-green b-nodot">Pagado</span></td></tr>
+        <tr><td class="td-muted">01/06/2026</td><td class="td-mono" style="font-size:var(--xs)">6410 JPV</td><td>Mantenimiento</td><td class="td-muted">Taller interno Valencia</td><td><strong>362 €</strong></td><td class="td-muted">298.760</td><td>0,79 €</td><td><span class="badge b-green b-nodot">Pagado</span></td></tr>
+        <tr><td class="td-muted">28/05/2026</td><td class="td-mono" style="font-size:var(--xs)">2037 LHZ</td><td>Peaje AP-7</td><td class="td-muted">Via-T</td><td><strong>48 €</strong></td><td class="td-muted">445.120</td><td>0,82 €</td><td><span class="badge b-green b-nodot">Pagado</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main><!-- /app-content -->
+</div><!-- /app-main -->
+</div><!-- /view-app -->
+
+<!-- ══ PANEL DETALLE VEHÍCULO ══ -->
+<div id="panel-overlay" class="panel-overlay"></div>
+<div id="detail-panel" class="detail-panel">
+  <div class="panel-header">
+    <div class="panel-header-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 12 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="panel-header-info">
+      <div class="panel-title" id="pv-matricula">4832 LMC</div>
+      <div class="panel-sub" id="pv-titulo">DAF XF 480 · 2021</div>
+    </div>
+    <span id="pv-badge" class="badge b-nodot b-green" style="margin-right:8px">Activo</span>
+    <button id="panel-close" class="panel-close" aria-label="Cerrar panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="panel-tabs">
+    <button class="panel-tab active" data-tab="info" data-entities="vehicle remolque conductor">Información</button>
+    <button class="panel-tab" data-tab="docs" data-entities="vehicle remolque conductor">Documentos</button>
+    <button class="panel-tab" data-tab="mant" data-entities="vehicle">Mantenimiento</button>
+    <button class="panel-tab" data-tab="enganches" data-entities="remolque">Enganches</button>
+    <button class="panel-tab" data-tab="costes" data-entities="vehicle remolque">Costes</button>
+    <button class="panel-tab" data-tab="hist" data-entities="vehicle">Historial</button>
+    <button class="panel-tab" data-tab="asignaciones" data-entities="conductor">Asignaciones</button>
+  </div>
+  <div class="panel-body">
+
+    <!-- TAB: Info -->
+    <div class="tab-content active" data-tab-content="info">
+      <!-- Vehículo -->
+      <div data-entity-section="vehicle">
+        <div class="panel-section">
+          <div class="panel-section-title">Datos del vehículo</div>
+          <div class="field-grid">
+            <div><div class="field-label">VIN / Bastidor</div><div class="field-value field-mono" id="pv-vin">XLR0000050J432100</div></div>
+            <div><div class="field-label">Marca</div><div class="field-value" id="pv-marca">DAF</div></div>
+            <div><div class="field-label">Modelo</div><div class="field-value" id="pv-modelo">XF 480</div></div>
+            <div><div class="field-label">Año</div><div class="field-value" id="pv-anno">2021</div></div>
+            <div><div class="field-label">Kilómetros</div><div class="field-value" id="pv-kms">412.450 km</div></div>
+            <div><div class="field-label">Potencia</div><div class="field-value" id="pv-potencia">480 CV</div></div>
+            <div><div class="field-label">Combustible</div><div class="field-value" id="pv-combustible">Diésel</div></div>
+            <div><div class="field-label">Delegación</div><div class="field-value" id="pv-delegacion">Madrid Norte</div></div>
+          </div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-section-title">Asignaciones actuales</div>
+          <div class="field-grid">
+            <div><div class="field-label">Conductor asignado</div><div class="field-value" id="pv-conductor">Luis Martín</div></div>
+            <div><div class="field-label">Remolque asignado</div><div class="field-value field-mono" id="pv-remolque">R-2941-BBR</div></div>
+          </div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-section-title">Estado operativo</div>
+          <div class="field-grid">
+            <div><div class="field-label">Estado actual</div><div class="field-value" id="pv-estado">Activo</div></div>
+            <div><div class="field-label">Coste / km</div><div class="field-value" id="pv-cpm">0,76 €/km</div></div>
+            <div><div class="field-label">Próxima ITV</div><div class="field-value" id="pv-itv">15/07/2026</div></div>
+            <div><div class="field-label">Próx. mantenimiento</div><div class="field-value" id="pv-mant">12/06/2026</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Remolque -->
+      <div data-entity-section="remolque" style="display:none">
+        <div class="panel-section">
+          <div class="panel-section-title">Datos del remolque</div>
+          <div class="field-grid">
+            <div><div class="field-label">Matrícula</div><div class="field-value field-mono" id="pr-matricula"></div></div>
+            <div><div class="field-label">Tipo</div><div class="field-value" id="pr-tipo"></div></div>
+            <div><div class="field-label">Tara</div><div class="field-value" id="pr-tara"></div></div>
+            <div><div class="field-label">Volumen / Capacidad</div><div class="field-value" id="pr-volumen"></div></div>
+            <div><div class="field-label">Temperatura</div><div class="field-value" id="pr-temperatura"></div></div>
+            <div><div class="field-label">Próxima ITV</div><div class="field-value" id="pr-itv"></div></div>
+          </div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-section-title">Asignación actual</div>
+          <div class="field-grid">
+            <div><div class="field-label">Cabeza tractora</div><div class="field-value field-mono" id="pr-cabeza"></div></div>
+            <div><div class="field-label">Último enganche</div><div class="field-value" id="pr-enganche"></div></div>
+            <div><div class="field-label">Estado</div><div class="field-value" id="pr-estado"></div></div>
+            <div><div class="field-label">Coste acumulado</div><div class="field-value" id="pr-coste"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Conductor -->
+      <div data-entity-section="conductor" style="display:none">
+        <div class="panel-section">
+          <div class="panel-section-title">Datos del conductor</div>
+          <div class="field-grid">
+            <div><div class="field-label">Nombre completo</div><div class="field-value" id="pc-nombre"></div></div>
+            <div><div class="field-label">DNI / NIE</div><div class="field-value field-mono" id="pc-dni"></div></div>
+            <div><div class="field-label">Teléfono</div><div class="field-value" id="pc-telefono"></div></div>
+            <div><div class="field-label">Delegación</div><div class="field-value" id="pc-delegacion"></div></div>
+            <div><div class="field-label">Estado</div><div class="field-value" id="pc-estado"></div></div>
+            <div><div class="field-label">Antigüedad</div><div class="field-value" id="pc-antiguedad"></div></div>
+          </div>
+        </div>
+        <div class="panel-section">
+          <div class="panel-section-title">Habilitaciones y vehículo</div>
+          <div class="field-grid">
+            <div><div class="field-label">Carné</div><div class="field-value" id="pc-carnet"></div></div>
+            <div><div class="field-label">CAP vence</div><div class="field-value" id="pc-cap"></div></div>
+            <div><div class="field-label">ADR</div><div class="field-value" id="pc-adr"></div></div>
+            <div><div class="field-label">Vehículo asignado</div><div class="field-value field-mono" id="pc-vehiculo"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Docs -->
+    <div class="tab-content" data-tab-content="docs">
+      <div class="panel-section">
+        <div class="panel-section-title">Documentos del vehículo</div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">ITV</span><span class="badge b-orange">Próx. vencer · 15/07/2026</span></div>
+          <div class="mini-row"><span class="mini-key">Seguro todo riesgo</span><span class="badge b-green">Vigente · 01/03/2027</span></div>
+          <div class="mini-row"><span class="mini-key">Permiso de circulación</span><span class="badge b-green">Vigente</span></div>
+          <div class="mini-row"><span class="mini-key">Tarjeta de transporte</span><span class="badge b-green">Vigente · 01/01/2028</span></div>
+          <div class="mini-row"><span class="mini-key">Tacógrafo digital</span><span class="badge b-green">Vigente · 22/04/2028</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Mant -->
+    <div class="tab-content" data-tab-content="mant">
+      <div class="panel-section">
+        <div class="panel-section-title">Coste de mantenimiento</div>
+        <div class="field-grid">
+          <div><div class="field-label">Coste mantenimiento (mes)</div><div class="field-value" id="pv-mant-mes">—</div></div>
+          <div><div class="field-label">Coste mantenimiento (año)</div><div class="field-value" id="pv-mant-anual">—</div></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Historial de mantenimientos</div>
+        <div class="mini-list" id="pv-mant-list"></div>
+      </div>
+      <div class="panel-section" style="margin-bottom:0">
+        <button class="btn btn-secondary" style="width:100%" data-action="new-maintenance">+ Nuevo mantenimiento</button>
+      </div>
+    </div>
+
+    <!-- TAB: Costes -->
+    <div class="tab-content" data-tab-content="costes">
+      <div class="panel-section">
+        <div class="panel-section-title">Resumen de costes acumulados</div>
+        <div class="field-grid">
+          <div><div class="field-label">Coste total acum.</div><div class="field-value">31.420 €</div></div>
+          <div><div class="field-label">Coste / km medio</div><div class="field-value" style="color:var(--green)">0,76 €/km</div></div>
+          <div><div class="field-label">Combustible (mes)</div><div class="field-value">2.840 €</div></div>
+          <div><div class="field-label">Mantenimiento (mes)</div><div class="field-value" id="pv-cost-mant-mes">620 €</div></div>
+          <div><div class="field-label">Mantenimiento (año)</div><div class="field-value" id="pv-cost-mant-anual">5.380 €</div></div>
+          <div><div class="field-label">Neumáticos</div><div class="field-value">1.280 €</div></div>
+          <div><div class="field-label">Peajes</div><div class="field-value">480 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Historial (vehicle) -->
+    <div class="tab-content" data-tab-content="hist">
+      <div class="panel-section">
+        <div class="panel-section-title">Historial de asignaciones</div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">01/06/2026 · Luis Martín → R-2941-BBR</span><span class="badge b-green b-nodot">Activo</span></div>
+          <div class="mini-row"><span class="mini-key">12/04/2026 · Luis Martín → R-1830-CCM</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+          <div class="mini-row"><span class="mini-key">03/03/2026 · Ana Torres → Sin remolque</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Incidencias registradas</div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">14/04/2026 · Avería eléctrica leve</span><span class="badge b-green b-nodot">Resuelta</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Enganches (remolque) -->
+    <div class="tab-content" data-tab-content="enganches">
+      <div class="panel-section">
+        <div class="panel-section-title">Historial de enganches</div>
+        <div class="mini-list" id="pr-enganches-list">
+          <div class="mini-row"><span class="mini-key">01/06/2026 → 4832 LMC</span><span class="badge b-green b-nodot">Activo</span></div>
+          <div class="mini-row"><span class="mini-key">12/04/2026 → 9184 MBN</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+          <div class="mini-row"><span class="mini-key">08/02/2026 → 7291 KRT</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Asignaciones (conductor) -->
+    <div class="tab-content" data-tab-content="asignaciones">
+      <div class="panel-section">
+        <div class="panel-section-title">Historial de asignaciones</div>
+        <div class="mini-list" id="pc-asig-list">
+          <div class="mini-row"><span class="mini-key">01/06/2026 → 4832 LMC + R-2941-BBR</span><span class="badge b-green b-nodot">Activo</span></div>
+          <div class="mini-row"><span class="mini-key">10/04/2026 → 4832 LMC + R-1830-CCM</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+          <div class="mini-row"><span class="mini-key">03/02/2026 → 7291 KRT + Sin remolque</span><span class="badge b-gray b-nodot">Cerrado</span></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Incidencias en ruta</div>
+        <div class="mini-list">
+          <div class="mini-row"><span class="mini-key">Sin incidencias registradas</span><span class="badge b-green b-nodot">OK</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /detail-panel -->
+
+<!-- ══ MODAL: MI PERFIL ══ -->
+<div id="modal-profile" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Mi perfil</div>
+        <div class="modal-sub">Información de la cuenta</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field-grid">
+        <div><div class="field-label">Nombre</div><div class="field-value">Luis Alberto Cano</div></div>
+        <div><div class="field-label">Rol</div><div class="field-value">Administrador</div></div>
+        <div><div class="field-label">Email</div><div class="field-value">luis@fosimpe.es</div></div>
+        <div><div class="field-label">Teléfono</div><div class="field-value">+34 600 123 456</div></div>
+        <div><div class="field-label">Delegación</div><div class="field-value">Madrid Norte</div></div>
+        <div><div class="field-label">Carné</div><div class="field-value">C+E · CAP vigente</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cerrar</button>
+      <button class="btn btn-primary" data-action="edit-profile">Editar perfil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: AJUSTES DE CUENTA ══ -->
+<div id="modal-settings" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Ajustes de cuenta</div>
+        <div class="modal-sub">Notificaciones, idioma y seguridad</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Notificaciones por email</div>
+          <div class="setting-desc">Recibe avisos de documentación, ITV y mantenimiento</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Notificaciones push</div>
+          <div class="setting-desc">Alertas críticas en tiempo real</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Resumen semanal</div>
+          <div class="setting-desc">Informe de costes y estado de flota cada lunes</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Idioma</div>
+          <div class="setting-desc">Idioma de la interfaz</div>
+        </div>
+        <select class="filter-select">
+          <option>Español</option>
+          <option>English</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Contraseña</div>
+          <div class="setting-desc">Última actualización hace 3 meses</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-action="change-password">Cambiar</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-settings">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: AYUDA Y SOPORTE ══ -->
+<div id="modal-help" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Ayuda y soporte</div>
+        <div class="modal-sub">Estamos para ayudarte</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="help-item">
+        <div class="help-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div><div class="help-item-title">Centro de ayuda</div><div class="help-item-text">Guías y preguntas frecuentes sobre FOSIMPE FleetOps</div></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="help-item-title">soporte@fosimpe.com</div><div class="help-item-text">Respuesta en menos de 24h laborables</div></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="help-item-title">+34 900 123 456</div><div class="help-item-text">Lunes a viernes, 9:00–18:00</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: CONFIRMAR CIERRE DE SESIÓN ══ -->
+<div id="modal-logout" class="modal-overlay" data-modal-overlay>
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <div class="modal-header-icon" style="background:var(--red)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Cerrar sesión</div>
+        <div class="modal-sub">¿Seguro que quieres salir?</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:var(--sm);color:var(--text-muted);line-height:1.6">Se cerrará tu sesión actual en FOSIMPE FleetOps y volverás a la pantalla de acceso.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-danger" id="confirm-logout-btn">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: DETALLE DE MANTENIMIENTO ══ -->
+<div id="modal-maintenance-detail" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title" id="md-tipo">Mantenimiento</div>
+        <div class="modal-sub" id="md-ot">OT-2026-0000 · —</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="panel-section">
+        <div class="panel-section-title">Datos del parte</div>
+        <div class="field-grid">
+          <div><div class="field-label">Fecha</div><div class="field-value" id="md-fecha">—</div></div>
+          <div><div class="field-label">Técnico / responsable</div><div class="field-value" id="md-tecnico">—</div></div>
+          <div><div class="field-label">Taller</div><div class="field-value" id="md-taller">—</div></div>
+          <div><div class="field-label">Prioridad</div><div class="field-value" id="md-prioridad">—</div></div>
+          <div><div class="field-label">Coste estimado</div><div class="field-value" id="md-coste-est">—</div></div>
+          <div><div class="field-label">Coste final</div><div class="field-value" id="md-coste-final">—</div></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Descripción</div>
+        <p class="field-value" id="md-descripcion" style="line-height:1.6">—</p>
+      </div>
+      <div class="panel-section" style="margin-bottom:0">
+        <div class="panel-section-title">Estados del parte</div>
+        <div class="mini-list" id="md-estados"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: NUEVO MANTENIMIENTO ══ -->
+<div id="modal-new-maintenance" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Nuevo mantenimiento</div>
+        <div class="modal-sub" id="nm-vehiculo">Vehículo: —</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field form-field-full" id="nm-vehiculo-field" style="display:none">
+          <label for="nm-vehiculo-select">Vehículo</label>
+          <select id="nm-vehiculo-select"></select>
+        </div>
+        <div class="form-field"><label for="nm-tipo">Tipo de mantenimiento</label><input type="text" id="nm-tipo" placeholder="Ej. Revisión 150.000 km"></div>
+        <div class="form-field"><label for="nm-fecha">Fecha</label><input type="date" id="nm-fecha"></div>
+        <div class="form-field"><label for="nm-tecnico">Técnico / responsable</label><input type="text" id="nm-tecnico" placeholder="Nombre del técnico"></div>
+        <div class="form-field"><label for="nm-taller">Taller</label><input type="text" id="nm-taller" placeholder="Nombre del taller"></div>
+        <div class="form-field">
+          <label for="nm-prioridad">Prioridad</label>
+          <select id="nm-prioridad"><option>Baja</option><option selected>Media</option><option>Alta</option></select>
+        </div>
+        <div class="form-field">
+          <label for="nm-estado">Estado</label>
+          <select id="nm-estado"><option selected>Nueva</option><option>Programada</option><option>En taller</option><option>Completada</option></select>
+        </div>
+        <div class="form-field"><label for="nm-coste">Coste estimado</label><input type="text" id="nm-coste" placeholder="Ej. 450 €"></div>
+        <div class="form-field form-field-full"><label for="nm-descripcion">Descripción</label><textarea id="nm-descripcion" rows="3" placeholder="Detalle del trabajo a realizar..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-maintenance">Guardar mantenimiento</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: AÑADIR VEHÍCULO ══ -->
+<div id="modal-add-vehicle" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Añadir vehículo</div>
+        <div class="modal-sub">Alta de un nuevo vehículo en la flota</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field"><label for="av-matricula">Matrícula</label><input type="text" id="av-matricula" placeholder="Ej. 1234 ABC"></div>
+        <div class="form-field">
+          <label for="av-tipo">Tipo de vehículo</label>
+          <select id="av-tipo"><option>Tractor</option><option>Rígido</option><option>Furgón</option><option>Carretilla</option></select>
+        </div>
+        <div class="form-field"><label for="av-marca">Marca</label><input type="text" id="av-marca" placeholder="Ej. DAF"></div>
+        <div class="form-field"><label for="av-modelo">Modelo</label><input type="text" id="av-modelo" placeholder="Ej. XF 480"></div>
+        <div class="form-field"><label for="av-conductor">Conductor asignado</label><input type="text" id="av-conductor" placeholder="Sin asignar"></div>
+        <div class="form-field">
+          <label for="av-delegacion">Delegación</label>
+          <select id="av-delegacion"><option>Madrid Norte</option><option>Madrid Sur</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option></select>
+        </div>
+        <div class="form-field">
+          <label for="av-combustible">Combustible</label>
+          <select id="av-combustible"><option>Diésel</option><option>Eléctrico</option><option>Híbrido</option><option>GLP</option></select>
+        </div>
+        <div class="form-field"><label for="av-itv">Próx. ITV</label><input type="date" id="av-itv"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-vehicle">Guardar vehículo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: AÑADIR REMOLQUE ══ -->
+<div id="modal-add-remolque" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Añadir remolque</div>
+        <div class="modal-sub">Alta de un nuevo remolque como activo independiente</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field"><label for="ar-matricula">Matrícula</label><input type="text" id="ar-matricula" placeholder="Ej. R-1234-ABC"></div>
+        <div class="form-field">
+          <label for="ar-tipo">Tipo</label>
+          <select id="ar-tipo"><option>Frigorífico</option><option>Lona</option><option>Plataforma</option><option>Cisterna</option><option>Portacoches</option></select>
+        </div>
+        <div class="form-field">
+          <label for="ar-estado">Estado</label>
+          <select id="ar-estado"><option>Disponible</option><option>Enganchado</option><option>En taller</option><option>Pend. documentación</option></select>
+        </div>
+        <div class="form-field"><label for="ar-cabeza">Cabeza tractora</label><input type="text" id="ar-cabeza" placeholder="— (sin asignar)"></div>
+        <div class="form-field"><label for="ar-tara">Tara</label><input type="text" id="ar-tara" placeholder="Ej. 7.200 kg"></div>
+        <div class="form-field"><label for="ar-volumen">Volumen</label><input type="text" id="ar-volumen" placeholder="Ej. 82 m³"></div>
+        <div class="form-field"><label for="ar-itv">Próx. ITV</label><input type="date" id="ar-itv"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-remolque">Guardar remolque</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: AÑADIR CONDUCTOR ══ -->
+<div id="modal-add-conductor" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Añadir conductor</div>
+        <div class="modal-sub">Alta de un nuevo conductor</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field"><label for="ac-nombre">Nombre completo</label><input type="text" id="ac-nombre" placeholder="Ej. Laura Jiménez"></div>
+        <div class="form-field"><label for="ac-dni">DNI / NIE</label><input type="text" id="ac-dni" placeholder="Ej. 12345678A"></div>
+        <div class="form-field"><label for="ac-telefono">Teléfono</label><input type="text" id="ac-telefono" placeholder="Ej. +34 600 000 000"></div>
+        <div class="form-field"><label for="ac-vehiculo">Vehículo asignado</label><input type="text" id="ac-vehiculo" placeholder="— (sin asignar)"></div>
+        <div class="form-field">
+          <label for="ac-carnet">Carné</label>
+          <select id="ac-carnet"><option>B</option><option>C</option><option selected>C+E</option><option>D</option></select>
+        </div>
+        <div class="form-field">
+          <label for="ac-adr">ADR</label>
+          <select id="ac-adr"><option>No habilitado</option><option>Clase 2</option><option>Clase 3</option><option>Clase 8</option></select>
+        </div>
+        <div class="form-field">
+          <label for="ac-delegacion">Delegación</label>
+          <select id="ac-delegacion"><option>Madrid Norte</option><option>Madrid Sur</option><option>Barcelona</option><option>Valencia</option><option>Sevilla</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-conductor">Guardar conductor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: SUBIR DOCUMENTO ══ -->
+<div id="modal-upload-document" class="modal-overlay" data-modal-overlay>
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div class="modal-header-info">
+        <div class="modal-title">Subir documento</div>
+        <div class="modal-sub">Añadir documentación a un vehículo, remolque o conductor</div>
+      </div>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field form-field-full">
+          <label for="ud-entidad">Entidad</label>
+          <select id="ud-entidad"></select>
+        </div>
+        <div class="form-field">
+          <label for="ud-tipo">Tipo de documento</label>
+          <select id="ud-tipo"><option>ITV</option><option>Seguro</option><option>Permiso circulación</option><option>Tarjeta transporte</option><option>Tacógrafo</option><option>CAP</option><option>ADR</option><option>Carné conductor</option></select>
+        </div>
+        <div class="form-field"><label for="ud-nombre">Nombre del documento</label><input type="text" id="ud-nombre" placeholder="Ej. ITV — DAF XF 480"></div>
+        <div class="form-field"><label for="ud-emision">Fecha de emisión</label><input type="date" id="ud-emision"></div>
+        <div class="form-field"><label for="ud-vencimiento">Fecha de vencimiento</label><input type="date" id="ud-vencimiento"></div>
+        <div class="form-field form-field-full"><label for="ud-archivo">Archivo (PDF/imagen)</label><input type="file" id="ud-archivo" accept=".pdf,.jpg,.jpeg,.png"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>Cancelar</button>
+      <button class="btn btn-primary" data-action="save-document">Guardar documento</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

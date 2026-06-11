@@ -1,0 +1,80 @@
+:root {
+  /* Brand */
+  --navy:       #0F2742;
+  --navy-700:   #163554;
+  --navy-600:   #1e4976;
+  --blue:       #2563EB;
+  --blue-600:   #1d4ed8;
+  --blue-50:    #EFF6FF;
+  --blue-100:   #DBEAFE;
+  --green:      #16A34A;
+  --green-600:  #15803d;
+  --green-50:   #F0FDF4;
+  --green-100:  #DCFCE7;
+  --orange:     #F97316;
+  --orange-600: #ea580c;
+  --orange-50:  #FFF7ED;
+  --orange-100: #FFEDD5;
+  --red:        #DC2626;
+  --red-600:    #b91c1c;
+  --red-50:     #FEF2F2;
+  --red-100:    #FEE2E2;
+  --amber:      #D97706;
+  --amber-50:   #FFFBEB;
+  --amber-100:  #FEF3C7;
+  --purple:     #7C3AED;
+
+  /* Neutrals */
+  --bg:           #F4F7FA;
+  --white:        #FFFFFF;
+  --border:       #E2E8F0;
+  --border-light: #F1F5F9;
+  --text:         #334155;
+  --text-muted:   #64748B;
+  --text-light:   #94A3B8;
+  --text-xlight:  #CBD5E1;
+
+  /* Sidebar */
+  --sidebar-bg:          var(--navy);
+  --sidebar-text:        #94A3B8;
+  --sidebar-hover-bg:    rgba(255,255,255,0.06);
+  --sidebar-active-bg:   rgba(37,99,235,0.18);
+  --sidebar-active-text: #93C5FD;
+
+  /* Typography */
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --xs:   0.6875rem;
+  --sm:   0.8125rem;
+  --base: 0.9375rem;
+  --md:   1rem;
+  --lg:   1.125rem;
+  --xl:   1.25rem;
+  --2xl:  1.5rem;
+  --3xl:  1.875rem;
+  --4xl:  2.25rem;
+  --fw-normal: 400;
+  --fw-med:    500;
+  --fw-semi:   600;
+  --fw-bold:   700;
+
+  /* Spacing */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --s12: 48px; --s16: 64px;
+
+  /* Radii */
+  --r-xs: 3px; --r-sm: 5px; --r-md: 8px;
+  --r-lg: 12px; --r-xl: 16px; --r-full: 9999px;
+
+  /* Shadows */
+  --sh-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 8px -2px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.06);
+  --sh-lg: 0 12px 24px -4px rgba(0,0,0,0.12), 0 4px 8px -4px rgba(0,0,0,0.07);
+  --sh-xl: 0 24px 48px -8px rgba(0,0,0,0.18), 0 8px 16px -4px rgba(0,0,0,0.1);
+
+  /* Layout */
+  --sidebar-w: 240px;
+  --header-h:  60px;
+  --t: 150ms ease;
+}

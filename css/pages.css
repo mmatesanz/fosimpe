@@ -1,0 +1,101 @@
+/* ─── DASHBOARD ─── */
+.dash-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+.dash-full { margin-bottom: var(--s4); }
+
+/* ─── DOCUMENTS PAGE ─── */
+.doc-stats-row {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s3); margin-bottom: var(--s4);
+}
+.doc-stat {
+  background: var(--white); border-radius: var(--r-lg); border: 1px solid var(--border);
+  padding: var(--s4); text-align: center;
+}
+.doc-stat-val  { font-size: var(--2xl); font-weight: var(--fw-bold); line-height: 1; }
+.doc-stat-label { font-size: var(--xs); color: var(--text-muted); margin-top: 4px; }
+.doc-actions-cell { display: flex; gap: var(--s1); align-items: center; }
+.doc-btn {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: var(--r-sm);
+  font-size: var(--xs); font-weight: var(--fw-med);
+  cursor: pointer; border: 1px solid var(--border); background: var(--white);
+  color: var(--text-muted); transition: all var(--t); white-space: nowrap;
+}
+.doc-btn:hover { background: var(--blue-50); border-color: var(--blue-100); color: var(--blue); }
+.doc-btn-primary { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.doc-btn-primary:hover { background: var(--blue-600); }
+
+/* ─── MAINTENANCE PAGE ─── */
+.maint-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s3); margin-bottom: var(--s4); }
+.maint-stat {
+  background: var(--white); border-radius: var(--r-lg); border: 1px solid var(--border);
+  padding: var(--s4) var(--s5);
+}
+.maint-stat-val { font-size: var(--2xl); font-weight: var(--fw-bold); color: var(--navy); }
+.maint-stat-label { font-size: var(--xs); color: var(--text-muted); margin-top: 3px; }
+.priority-alta   { color: var(--red);    font-weight: var(--fw-semi); }
+.priority-media  { color: var(--orange); font-weight: var(--fw-semi); }
+.priority-baja   { color: var(--green);  font-weight: var(--fw-semi); }
+
+/* ─── COSTS PAGE ─── */
+.costs-charts { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s4); margin-bottom: var(--s4); }
+.chart-bars-wrap {
+  display: flex; align-items: flex-end; gap: var(--s2); height: 130px;
+  padding-bottom: 0; margin-top: var(--s4);
+}
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--s1); }
+.chart-bar {
+  width: 100%; border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: var(--blue); min-height: 4px;
+}
+.chart-col-label { font-size: var(--xs); color: var(--text-muted); text-align: center; white-space: nowrap; }
+.chart-col-val   { font-size: var(--xs); font-weight: var(--fw-semi); color: var(--navy); }
+.donut-wrap { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--s4); }
+.donut-legend { display: flex; flex-direction: column; gap: var(--s2); width: 100%; margin-top: var(--s2); }
+.donut-row { display: flex; align-items: center; gap: var(--s2); font-size: var(--sm); }
+.donut-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.donut-name { flex: 1; color: var(--text-muted); }
+.donut-pct  { font-weight: var(--fw-semi); color: var(--text); }
+.costs-callout {
+  background: var(--navy); color: var(--white); border-radius: var(--r-lg);
+  padding: var(--s5) var(--s6); margin-bottom: var(--s4); display: flex; align-items: center; gap: var(--s4);
+}
+.costs-callout p { font-size: var(--base); line-height: 1.6; }
+.costs-callout span { color: #93C5FD; font-weight: var(--fw-semi); }
+
+/* ─── CONDUCTORES STATS ─── */
+.stats-pills { display: flex; gap: var(--s3); margin-bottom: var(--s4); flex-wrap: wrap; }
+.stat-pill {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-full); padding: 6px var(--s4);
+  display: flex; align-items: center; gap: var(--s2); font-size: var(--sm);
+}
+.pill-val   { font-weight: var(--fw-bold); color: var(--navy); }
+.pill-label { color: var(--text-muted); }
+
+/* ─── DONUT CHART (CSS conic-gradient) ─── */
+.donut-css {
+  width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(
+    var(--blue)   0%  42%,
+    var(--orange) 42% 66%,
+    var(--navy)   66% 80%,
+    var(--green)  80% 89%,
+    var(--amber)  89% 96%,
+    var(--red)    96% 100%
+  );
+  position: relative;
+}
+.donut-css::after {
+  content: ''; position: absolute; inset: 27%;
+  border-radius: 50%; background: var(--white);
+}
+
+/* ─── REMOLQUES CALLOUT ─── */
+.remolque-callout {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-600) 100%);
+  color: var(--white); border-radius: var(--r-lg); padding: var(--s5) var(--s6);
+  margin-bottom: var(--s5); display: flex; align-items: center; gap: var(--s5);
+}
+.remolque-callout-icon { font-size: 2.5rem; flex-shrink: 0; }
+.remolque-callout-title { font-size: var(--lg); font-weight: var(--fw-semi); margin-bottom: 4px; }
+.remolque-callout-text  { font-size: var(--sm); color: rgba(255,255,255,0.65); line-height: 1.6; }
